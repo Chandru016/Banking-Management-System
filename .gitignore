@@ -1,13 +1,13 @@
 
 # Spring Boot generated files
-backend/target/
+banking-system-backend/target/
 
 # React dependencies
-frontend/node_modules/
+banking-system-frontend/node_modules/
 
 # React production build
-frontend/dist/
-frontend/build/
+banking-system-frontend/dist/
+banking-system-frontend/build/
 
 # IDE files
 .idea/
