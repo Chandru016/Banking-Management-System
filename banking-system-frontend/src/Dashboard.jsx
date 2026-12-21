@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 
 function Dashboard({ setActiveTab }) {
@@ -7,7 +7,7 @@ function Dashboard({ setActiveTab }) {
 
   useEffect(() => {
     // Fetch stats from your Spring Boot Backend on port 8086!
-    axios.get('http://localhost:8086/api/dashboard/stats')
+    axios.get('http://localhost:2126/api/dashboard/stats')
       .then(response => {
         setStats(response.data);
         setLoading(false);
