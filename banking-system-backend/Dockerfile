@@ -19,7 +19,7 @@ WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
 
 # Documents the application port
-EXPOSE 4041
+EXPOSE 2126
 
 # Starts the Spring Boot application
 CMD ["java", "-jar", "app.jar"]

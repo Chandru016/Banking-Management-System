@@ -22,7 +22,7 @@ function Customers() {
 
   // Fetch paginated customers (5 per page)
   const fetchCustomers = (pageNumber = 0) => {
-    axios.get(`http://localhost:2126/api/customers?page=${pageNumber}&size=5`)
+    axios.get(`/api/customers?page=${pageNumber}&size=5`)
       .then(res => {
         setCustomers(res.data.content);
         setPage(res.data.pageNumber);
@@ -49,7 +49,7 @@ function Customers() {
     setMessage('');
     setError('');
 
-    axios.post('http://localhost:2126/api/customers', formData)
+    axios.post('/api/customers', formData)
       .then(res => {
         setMessage(`Customer registered successfully! Assigned ID: ${res.data.id}`);
         setFormData({ name: '', email: '', phone: '', address: '' });
@@ -63,7 +63,7 @@ function Customers() {
   // Delete Customer
   const handleDelete = (id) => {
     if (window.confirm(`Are you sure you want to delete customer ${id}?`)) {
-      axios.delete(`http://localhost:2126/api/customers/${id}`)
+      axios.delete(`/api/customers/${id}`)
         .then(() => {
           setMessage(`Customer ${id} deleted successfully.`);
           fetchCustomers(page);

@@ -21,7 +21,7 @@ function Accounts() {
 
   // Fetch paginated accounts (5 per page)
   const fetchAccounts = (pageNumber = 0) => {
-    axios.get(`http://localhost:2126/api/accounts?page=${pageNumber}&size=5`)
+    axios.get(`/api/accounts?page=${pageNumber}&size=5`)
       .then(res => {
         setAccounts(res.data.content);
         setPage(res.data.pageNumber);
@@ -54,7 +54,7 @@ function Accounts() {
       initialBalance: parseFloat(formData.initialBalance) || 0.0
     };
 
-    axios.post('http://localhost:2126/api/accounts', payload)
+    axios.post('/api/accounts', payload)
       .then(res => {
         setMessage(`Account opened successfully! Assigned Account ID: ${res.data.accountId}`);
         setFormData({ customerId: '', accountType: 'SAVINGS', initialBalance: '' });
@@ -68,7 +68,7 @@ function Accounts() {
   // Close / Delete Account
   const handleDelete = (accountId) => {
     if (window.confirm(`Are you sure you want to close account ${accountId}?`)) {
-      axios.delete(`http://localhost:2126/api/accounts/${accountId}`)
+      axios.delete(`/api/accounts/${accountId}`)
         .then(() => {
           setMessage(`Account ${accountId} closed successfully.`);
           fetchAccounts(page);

@@ -35,7 +35,7 @@ function Deposit() {
       description: formData.description.trim() || 'Deposit'
     };
 
-    axios.post('http://localhost:2126/api/transactions/deposit', payload)
+    axios.post('/api/transactions/deposit', payload)
       .then(res => {
         setResult(res.data);
         setFormData({ accountId: '', amount: '', description: '' });

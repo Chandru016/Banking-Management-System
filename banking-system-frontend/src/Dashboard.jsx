@@ -7,7 +7,7 @@ function Dashboard({ setActiveTab }) {
 
   useEffect(() => {
     // Fetch stats from your Spring Boot Backend on port 8086!
-    axios.get('http://localhost:2126/api/dashboard/stats')
+    axios.get('/api/dashboard/stats')
       .then(response => {
         setStats(response.data);
         setLoading(false);

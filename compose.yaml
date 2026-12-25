@@ -1,0 +1,19 @@
+services:
+
+  backend:
+    image: banking-backend:v1
+    container_name: banking-backend-container
+    ports:
+      - "2126:2126"
+    env_file:
+      - ./banking-system-backend/.env
+    restart: unless-stopped
+
+  frontend:
+    image: banking-frontend:v2
+    container_name: banking-frontend-container
+    ports:
+      - "5174:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

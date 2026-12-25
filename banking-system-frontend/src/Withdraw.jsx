@@ -35,7 +35,7 @@ function Withdraw() {
       description: formData.description.trim() || 'Withdrawal'
     };
 
-    axios.post('http://localhost:2126/api/transactions/withdraw', payload)
+    axios.post('/api/transactions/withdraw', payload)
       .then(res => {
         setResult(res.data);
         setFormData({ accountId: '', amount: '', description: '' });

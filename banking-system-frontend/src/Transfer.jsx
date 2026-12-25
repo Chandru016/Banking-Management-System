@@ -51,7 +51,7 @@ function Transfer() {
       description: formData.description.trim() || `Transfer from ${fromAcc} to ${toAcc}`
     };
 
-    axios.post('http://localhost:2126/api/transactions/transfer', payload)
+    axios.post('/api/transactions/transfer', payload)
       .then(res => {
         setResult(res.data);
         setFormData({ fromAccountId: '', toAccountId: '', amount: '', description: '' });

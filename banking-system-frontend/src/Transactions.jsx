@@ -12,7 +12,7 @@ function Transactions() {
   // Fetch paginated transactions (5 per page, newest first)
   const fetchTransactions = (pageNumber = 0) => {
     setLoading(true);
-    axios.get(`http://localhost:2126/api/transactions?page=${pageNumber}&size=5`)
+    axios.get(`/api/transactions?page=${pageNumber}&size=5`)
       .then(res => {
         setTransactions(res.data.content);
         setPage(res.data.pageNumber);
@@ -32,7 +32,7 @@ function Transactions() {
 
     try {
       const res = await axios.get(
-        'http://localhost:2126/api/transactions?page=0&size=5'
+        '/api/transactions?page=0&size=5'
       );
 
       setTransactions(res.data.content);
@@ -57,7 +57,7 @@ function Transactions() {
     }
 
     setLoading(true);
-    axios.get(`http://localhost:2126/api/transactions/account/${filterAccountId.trim()}`)
+    axios.get(`/api/transactions/account/${filterAccountId.trim()}`)
       .then(res => {
         setTransactions(res.data);
         setTotalPages(1);
